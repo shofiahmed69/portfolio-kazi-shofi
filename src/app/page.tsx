@@ -14,7 +14,7 @@ import CustomCursor from "@/components/CustomCursor";
 import { SITE_CONFIG } from "@/lib/seo";
 
 export const metadata = {
-  title: `${SITE_CONFIG.name} | CTO at Jantra Software & Full-Stack Software Engineer`,
+  title: `${SITE_CONFIG.name} | Full-Stack Software Engineer`,
   description: SITE_CONFIG.description,
   alternates: {
     canonical: SITE_CONFIG.url,

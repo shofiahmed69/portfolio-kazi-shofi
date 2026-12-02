@@ -12,7 +12,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Professional Experience & Skills | Kazi Shofi Ahmed",
   description:
-    "Detailed engineering roles and technical competencies of Kazi Shofi Ahmed: CTO of Jantra Software, Full-Stack Developer at ScholarPass (US), proficient in NestJS, Next.js, Flutter, and PostgreSQL.",
+    "Detailed engineering roles and technical competencies of Kazi Shofi Ahmed: Full-Stack Developer at ScholarPass (US, Feb–Nov 2026), proficient in NestJS, Next.js, Flutter, and PostgreSQL.",
   alternates: {
     canonical: `${SITE_CONFIG.url}/experience`,
   },
@@ -29,16 +29,9 @@ export default function ExperiencePage() {
       "@id": `${SITE_CONFIG.url}/#person`,
       name: SITE_CONFIG.name,
       jobTitle: [
-        "Chief Technology Officer",
         "Full-Stack Software Engineer",
       ],
       worksFor: [
-        {
-          "@type": "Organization",
-          name: "Jantra Software",
-          url: "https://jantrasoft.online",
-          sameAs: "https://jantrasoft.online",
-        },
         {
           "@type": "Organization",
           name: "ScholarPass",
@@ -61,7 +54,7 @@ export default function ExperiencePage() {
           Professional Work & Skill Matrix
         </h1>
         <p className="text-neutral-400 text-center max-w-2xl mx-auto text-sm sm:text-base mb-8">
-          Career history as CTO at Jantra Soft and Full Stack Developer at US-based ScholarPass, alongside mastery in web and mobile engineering technologies.
+          Career history as Full-Stack Developer at US-based ScholarPass (February 2026 – November 2026), alongside mastery in web and mobile engineering technologies.
         </p>
       </div>
 

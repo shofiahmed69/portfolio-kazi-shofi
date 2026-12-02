@@ -45,7 +45,7 @@ export default function Navbar() {
               Kazi Shofi Ahmed
             </span>
             <span className="text-[10px] text-neutral-400 font-mono tracking-widest uppercase">
-              CTO @ Jantra Software · Full-Stack Engineer
+              Full-Stack Software Engineer
             </span>
           </div>
         </a>

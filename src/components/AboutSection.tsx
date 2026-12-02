@@ -7,15 +7,9 @@ export default function AboutSection() {
   const highlights = [
     {
       icon: Briefcase,
-      title: "Jantra Software",
-      subtitle: "Chief Technology Officer (CTO)",
-      desc: "Directing software engineering for SaaS platforms, AI agent pipelines, mobile applications, and workflow automation.",
-    },
-    {
-      icon: Briefcase,
       title: "ScholarPASS (US EdTech)",
-      subtitle: "Full-Stack Developer (Hybrid)",
-      desc: "Building adaptive learning modules, tutoring tools, API services, and relational/document database optimizations.",
+      subtitle: "Full-Stack Developer (Feb 2026 – Nov 2026)",
+      desc: "Built adaptive learning modules, tutoring tools, API services, and relational/document database optimizations.",
     },
     {
       icon: GraduationCap,
@@ -35,11 +29,11 @@ export default function AboutSection() {
           About Kazi Shofi Ahmed
         </h2>
         <p className="text-neutral-400 text-sm sm:text-base font-light">
-          Software Engineering student at NSTU, CTO at Jantra Software, and Full-Stack Developer at ScholarPass based in Dhaka, Bangladesh.
+          Software Engineering student at NSTU and Full-Stack Software Engineer based in Dhaka, Bangladesh.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 max-w-4xl mx-auto">
         {highlights.map((item, idx) => {
           const Icon = item.icon;
           return (
@@ -91,7 +85,7 @@ export default function AboutSection() {
           <div>
             <p className="text-white font-bold mb-1">// Factual Professional Background</p>
             <p className="text-neutral-400 leading-relaxed font-sans text-xs sm:text-sm">
-              Kazi Shofi Ahmed is an active Software Engineering student at Noakhali Science and Technology University (NSTU). He serves as Chief Technology Officer (CTO) at Jantra Software (jantrasoft.online) and works as a Full-Stack Developer at US-based EdTech company ScholarPass (scholarpass.org). Verified professional profiles include his <a href="https://www.linkedin.com/in/shofi-ahmed-sh351/" target="_blank" rel="noreferrer" className="text-white underline underline-offset-2 hover:text-neutral-300">LinkedIn (shofi-ahmed-sh351)</a> and <a href="https://github.com/shofiahmed69" target="_blank" rel="noreferrer" className="text-white underline underline-offset-2 hover:text-neutral-300">GitHub (shofiahmed69)</a>.
+              Kazi Shofi Ahmed is an active Software Engineering student at Noakhali Science and Technology University (NSTU) and worked as a Full-Stack Developer at US-based EdTech company ScholarPass (scholarpass.org) from February 2026 to November 2026. Verified professional profiles include his <a href="https://www.linkedin.com/in/shofi-ahmed-sh351/" target="_blank" rel="noreferrer" className="text-white underline underline-offset-2 hover:text-neutral-300">LinkedIn (shofi-ahmed-sh351)</a> and <a href="https://github.com/shofiahmed69" target="_blank" rel="noreferrer" className="text-white underline underline-offset-2 hover:text-neutral-300">GitHub (shofiahmed69)</a>.
             </p>
           </div>
           <div>

@@ -20,7 +20,7 @@ export default function HeroSection() {
           {/* Minimal Monospaced Badge */}
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 sm:py-1 rounded border border-neutral-800 bg-[#0F0F0F] text-neutral-300 text-[10px] sm:text-xs font-mono w-fit">
             <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white animate-pulse" />
-            <span>Full-Stack Developer @ ScholarPASS</span>
+            <span>Full-Stack &amp; Mobile Systems Engineer</span>
           </div>
 
           {/* Heading */}

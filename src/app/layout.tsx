@@ -30,8 +30,6 @@ export const metadata: Metadata = {
   keywords: [
     "Kazi Shofi Ahmed",
     "Kazi Shofi Ahmed Portfolio",
-    "Kazi Shofi Ahmed CTO",
-    "Kazi Shofi Ahmed Jantra Software",
     "Kazi Shofi Ahmed ScholarPass",
     "Kazi Shofi Ahmed NSTU",
     "Full-Stack Software Engineer Bangladesh",
@@ -65,7 +63,7 @@ export const metadata: Metadata = {
         url: SITE_CONFIG.ogImage,
         width: 1200,
         height: 630,
-        alt: "Kazi Shofi Ahmed — CTO at Jantra Software & Full-Stack Software Engineer",
+        alt: "Kazi Shofi Ahmed — Full-Stack Software Engineer",
       },
     ],
   },

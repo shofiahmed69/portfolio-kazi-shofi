@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { GithubIcon } from "@/components/BrandIcons";
-import { ExternalLink, ShoppingBag, Pill, Utensils, Laptop, GraduationCap } from "lucide-react";
+import { ExternalLink, Globe, Pill, Utensils, Laptop, GraduationCap } from "lucide-react";
 
 export default function ProjectsSection() {
   const projects = [
@@ -37,12 +37,12 @@ export default function ProjectsSection() {
       featured: false,
     },
     {
-      title: "Al-Libas BD E-Commerce Platform",
-      category: "E-Commerce Solution",
-      icon: ShoppingBag,
-      description: "Full-featured online apparel & fashion e-commerce platform with real-time product filtering, secure payment processing, shopping cart, and order management.",
-      tags: ["React.js", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-      demoUrl: "https://al-libasbd.com/",
+      title: "Geospatial Works — Corporate Platform",
+      category: "Corporate & Geospatial Web",
+      icon: Globe,
+      description: "Official corporate website for an integrated engineering, GIS, remote sensing, and precision surveying consultancy firm in Dhaka — showcasing digital surveying, drone LiDAR, and Web-GIS services.",
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Corporate Web", "SEO"],
+      demoUrl: "https://geospatialworks.com.bd/",
       githubUrl: "https://github.com/shofiahmed69",
       featured: false,
     },

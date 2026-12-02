@@ -9,7 +9,7 @@ import { SITE_CONFIG } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Kazi Shofi Ahmed | CTO & Full Stack Software Engineer",
+  title: "Contact Kazi Shofi Ahmed | Full-Stack Software Engineer",
   description:
     "Get in touch with Kazi Shofi Ahmed for software engineering collaborations, technical leadership inquiries, system architecture, or full-stack software development.",
   alternates: {

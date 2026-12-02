@@ -1,9 +1,9 @@
 export const SITE_CONFIG = {
   name: "Kazi Shofi Ahmed",
   legalName: "Kazi Shofi Ahmed",
-  title: "Kazi Shofi Ahmed | CTO at Jantra Software & Full-Stack Software Engineer",
+  title: "Kazi Shofi Ahmed | Full-Stack Software Engineer",
   description:
-    "Official portfolio and personal website of Kazi Shofi Ahmed — Chief Technology Officer (CTO) at Jantra Software, Full-Stack Software Engineer at ScholarPass, and B.Sc. in Software Engineering candidate at Noakhali Science and Technology University (NSTU). Specializing in NestJS, Node.js, Next.js, React, PostgreSQL, MongoDB, Firebase, Flutter, and Python.",
+    "Official portfolio and personal website of Kazi Shofi Ahmed — Full-Stack Software Engineer (ScholarPass, Feb–Nov 2026) and B.Sc. in Software Engineering candidate at Noakhali Science and Technology University (NSTU). Specializing in NestJS, Node.js, Next.js, React, PostgreSQL, MongoDB, Firebase, Flutter, and Python.",
   url: "https://kazishofiahmedportfolio.vercel.app",
   ogImage: "https://kazishofiahmedportfolio.vercel.app/shofi_formal.png",
   author: {
@@ -20,16 +20,10 @@ export const SITE_CONFIG = {
     },
     roles: [
       {
-        title: "Chief Technology Officer (CTO)",
-        organization: "Jantra Software",
-        organizationUrl: "https://jantrasoft.online",
-        description: "Bangladesh-based custom software development company building SaaS platforms, AI agents, mobile apps, and workflow automation.",
-      },
-      {
         title: "Full-Stack Developer",
         organization: "ScholarPass",
         organizationUrl: "https://scholarpass.org",
-        description: "US-based EdTech platform providing tutoring, test preparation, coding curriculum, and scholarship discovery.",
+        description: "US-based EdTech platform providing tutoring, test preparation, coding curriculum, and scholarship discovery (February 2026 – November 2026).",
       },
     ],
   },
@@ -68,25 +62,16 @@ export function getPersonSchema() {
     image: SITE_CONFIG.ogImage,
     email: `mailto:${SITE_CONFIG.author.email}`,
     jobTitle: [
-      "Chief Technology Officer",
       "Full-Stack Software Engineer",
     ],
     worksFor: [
-      {
-        "@type": "Organization",
-        name: "Jantra Software",
-        url: "https://jantrasoft.online",
-        sameAs: "https://jantrasoft.online",
-        description:
-          "Custom software development company based in Bangladesh building SaaS platforms, AI agents, mobile apps, and workflow automation.",
-      },
       {
         "@type": "Organization",
         name: "ScholarPass",
         url: "https://scholarpass.org",
         sameAs: "https://scholarpass.org",
         description:
-          "US-based educational technology company providing tutoring, test prep, and scholarship discovery.",
+          "US-based educational technology company providing tutoring, test prep, and scholarship discovery (February 2026 – November 2026).",
       },
     ],
     alumnusOf: {
@@ -106,7 +91,7 @@ export function getPersonSchema() {
       addressCountry: SITE_CONFIG.author.address.country,
     },
     description:
-      "Kazi Shofi Ahmed is a Software Engineering student at Noakhali Science and Technology University (NSTU), Chief Technology Officer (CTO) at Jantra Software, and Full-Stack Developer at ScholarPass.",
+      "Kazi Shofi Ahmed is a Software Engineering student at Noakhali Science and Technology University (NSTU) and Full-Stack Software Engineer (ScholarPass, February 2026 – November 2026).",
   };
 }
 

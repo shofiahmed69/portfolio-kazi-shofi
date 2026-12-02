@@ -9,9 +9,9 @@ import { SITE_CONFIG } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Kazi Shofi Ahmed | CTO at Jantra Software & Software Engineer",
+  title: "About Kazi Shofi Ahmed | Full-Stack Software Engineer",
   description:
-    "Learn about Kazi Shofi Ahmed — CTO of Jantra Software, Full-Stack Software Engineer at ScholarPass, and BSc student at Noakhali Science & Technology University (NSTU).",
+    "Learn about Kazi Shofi Ahmed — Full-Stack Software Engineer (ScholarPass, Feb–Nov 2026) and BSc student at Noakhali Science & Technology University (NSTU).",
   alternates: {
     canonical: `${SITE_CONFIG.url}/about`,
   },
@@ -40,7 +40,7 @@ export default function AboutPage() {
           About Kazi Shofi Ahmed
         </h1>
         <p className="text-neutral-400 text-center max-w-2xl mx-auto text-sm sm:text-base mb-8">
-          Chief Technology Officer (CTO) at Jantra Software, Full-Stack Developer at ScholarPass, and Software Engineering student specializing in scalable systems, NestJS, Next.js, and cloud databases.
+          Full-Stack Software Engineer (ScholarPass, Feb–Nov 2026) and Software Engineering student at NSTU specializing in scalable systems, NestJS, Next.js, and cloud databases.
         </p>
       </div>
 
