@@ -66,7 +66,7 @@ export default function Navbar() {
         {/* Action Button */}
         <div className="hidden sm:flex items-center gap-2 lg:gap-3">
           <a
-            href="/Kazi_Shofi_Ahmed_CV (1).pdf"
+            href="/Kazi_Shofi_Ahmed_CV_v3.pdf"
             download
             className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-mono uppercase font-bold text-black bg-white hover:bg-neutral-200 rounded transition-all active:scale-95 whitespace-nowrap"
           >
@@ -104,7 +104,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="/Kazi_Shofi_Ahmed_CV (1).pdf"
+            href="/Kazi_Shofi_Ahmed_CV_v3.pdf"
             download
             className="flex sm:hidden items-center justify-center gap-2 px-4 py-2.5 text-xs font-mono uppercase font-bold text-black bg-white rounded mt-2"
           >
