@@ -4,8 +4,8 @@ export const SITE_CONFIG = {
   title: "Kazi Shofi Ahmed | Full-Stack Software Engineer",
   description:
     "Official portfolio and personal website of Kazi Shofi Ahmed — Full-Stack Software Engineer (ScholarPass, Feb–Nov 2026) and B.Sc. in Software Engineering candidate at Noakhali Science and Technology University (NSTU). Specializing in NestJS, Node.js, Next.js, React, PostgreSQL, MongoDB, Firebase, Flutter, and Python.",
-  url: "https://kazishofiahmedportfolio.vercel.app",
-  ogImage: "https://kazishofiahmedportfolio.vercel.app/shofi_formal.png",
+  url: "https://kazishofiahmed.cv",
+  ogImage: "https://kazishofiahmed.cv/shofi_formal.png",
   author: {
     name: "Kazi Shofi Ahmed",
     email: "frex19shofi@gmail.com",
