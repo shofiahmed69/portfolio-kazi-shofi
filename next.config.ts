@@ -49,6 +49,32 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "kazishofiahmedportfolio.vercel.app",
+          },
+        ],
+        destination: "https://kazishofiahmed.cv/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.kazishofiahmed.cv",
+          },
+        ],
+        destination: "https://kazishofiahmed.cv/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
