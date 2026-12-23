@@ -1,0 +1,26 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "kazishofiahmedportfolio.vercel.app"
+        }
+      ],
+      "destination": "https://kazishofiahmed.cv/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.kazishofiahmed.cv"
+        }
+      ],
+      "destination": "https://kazishofiahmed.cv/$1",
+      "statusCode": 301
+    }
+  ]
+}
