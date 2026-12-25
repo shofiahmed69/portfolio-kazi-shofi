@@ -27,8 +27,8 @@ export default function Home() {
       {/* Animated Black-Themed Cursor */}
       <CustomCursor />
 
-      {/* Interactive Dark Grid Canvas Background */}
-      <BackgroundCanvas />
+      {/* Interactive 3D WebGL Background */}
+      <BackgroundCanvas variant="hero" />
 
       {/* Navigation Header */}
       <Navbar />

@@ -77,9 +77,6 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
     apple: "/shofi_formal.png",
   },
-  verification: {
-    google: "GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE",
-  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
