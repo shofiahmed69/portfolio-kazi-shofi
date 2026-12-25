@@ -40,17 +40,7 @@ export default function PublicationsPage() {
       <CustomCursor />
       <BackgroundCanvas />
       <Navbar />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-2">
-        <h1 className="text-4xl font-extrabold text-white text-center font-mono mb-4">
-          Publications & Hackathon Recognitions
-        </h1>
-        <p className="text-neutral-400 text-center max-w-2xl mx-auto text-sm sm:text-base mb-2">
-          A showcase of competitive programming victories, national hackathon awards, and engineering honors earned by Kazi Shofi Ahmed.
-        </p>
-      </div>
-
-      <AwardsSection />
+      <AwardsSection isStandalone />
       <Footer />
     </main>
   );

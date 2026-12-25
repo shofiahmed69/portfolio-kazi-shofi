@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import { GraduationCap, Briefcase, Code, MapPin } from "lucide-react";
 
-export default function AboutSection() {
+export default function AboutSection({ isStandalone = false }: { isStandalone?: boolean }) {
+  const HeadingTag = isStandalone ? "h1" : "h2";
   const highlights = [
     {
       icon: Briefcase,
@@ -20,14 +21,21 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto border-t border-neutral-900">
+    <section
+      id="about"
+      className={
+        isStandalone
+          ? "pt-10 pb-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto"
+          : "py-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto border-t border-neutral-900"
+      }
+    >
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 px-3 py-1 bg-[#0F0F0F] rounded border border-neutral-800">
           [ 01 // ABOUT ME ]
         </span>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+        <HeadingTag className="text-3xl sm:text-4xl font-extrabold text-white">
           About Kazi Shofi Ahmed
-        </h2>
+        </HeadingTag>
         <p className="text-neutral-400 text-sm sm:text-base font-light">
           Software Engineering student at NSTU and Full-Stack Software Engineer based in Dhaka, Bangladesh.
         </p>

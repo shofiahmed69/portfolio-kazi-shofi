@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import { GithubIcon } from "@/components/BrandIcons";
 import { ExternalLink, Globe, Pill, Utensils, Laptop, GraduationCap } from "lucide-react";
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ isStandalone = false }: { isStandalone?: boolean }) {
+  const HeadingTag = isStandalone ? "h1" : "h2";
   const projects = [
     {
       title: "SuperApp — EdTech & Scholarship Platform",
@@ -59,14 +60,21 @@ export default function ProjectsSection() {
   ];
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto border-t border-neutral-900">
+    <section
+      id="projects"
+      className={
+        isStandalone
+          ? "pt-10 pb-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto"
+          : "py-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto border-t border-neutral-900"
+      }
+    >
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 px-3 py-1 bg-neutral-900 rounded border border-neutral-800">
           [ 04 // FEATURED PROJECTS ]
         </span>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+        <HeadingTag className="text-3xl sm:text-4xl font-extrabold text-white">
           Featured Applications
-        </h2>
+        </HeadingTag>
         <p className="text-neutral-400 text-sm sm:text-base font-light">
           Production systems engineered across EdTech, Enterprise POS, E-Commerce, and Management Systems.
         </p>

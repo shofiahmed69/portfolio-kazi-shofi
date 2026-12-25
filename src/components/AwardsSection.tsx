@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import { Trophy, Medal, Award } from "lucide-react";
 
-export default function AwardsSection() {
+export default function AwardsSection({ isStandalone = false }: { isStandalone?: boolean }) {
+  const HeadingTag = isStandalone ? "h1" : "h2";
   const awards = [
     {
       title: "Technovation 2025 Hackathon",
@@ -72,14 +73,21 @@ export default function AwardsSection() {
   ];
 
   return (
-    <section id="awards" className="py-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto border-t border-neutral-900">
+    <section
+      id="awards"
+      className={
+        isStandalone
+          ? "pt-10 pb-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto"
+          : "py-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto border-t border-neutral-900"
+      }
+    >
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 px-3 py-1 bg-neutral-900 rounded border border-neutral-800">
           [ 06 // HONORS & HACKATHONS ]
         </span>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+        <HeadingTag className="text-3xl sm:text-4xl font-extrabold text-white">
           Awards & Competition Podiums
-        </h2>
+        </HeadingTag>
         <p className="text-neutral-400 text-sm sm:text-base font-light">
           Track record of winning 8+ major national and international hackathons.
         </p>

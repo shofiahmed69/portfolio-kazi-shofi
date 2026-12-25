@@ -61,17 +61,7 @@ export default function ProjectsPage() {
       <CustomCursor />
       <BackgroundCanvas />
       <Navbar />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-2">
-        <h1 className="text-4xl font-extrabold text-white text-center font-mono mb-4">
-          Software Projects & Open Source
-        </h1>
-        <p className="text-neutral-400 text-center max-w-2xl mx-auto text-sm sm:text-base mb-2">
-          Featured engineering work, AI-driven platforms, cross-platform apps, and open-source GitHub repositories built by Kazi Shofi Ahmed.
-        </p>
-      </div>
-
-      <ProjectsSection />
+      <ProjectsSection isStandalone />
       <GitHubSection />
       <Footer />
     </main>
