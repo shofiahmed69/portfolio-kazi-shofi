@@ -1,35 +1,11 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import HeroPortrait from "@/components/HeroPortrait";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { Mail, ArrowRight, Code } from "lucide-react";
 
 export default function HeroSection() {
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
-
-  const handlePortraitMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (
-      typeof window === "undefined" ||
-      window.matchMedia("(pointer: coarse)").matches ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rotateX: Number((-y * 12).toFixed(2)),
-      rotateY: Number((x * 12).toFixed(2)),
-    });
-  };
-
-  const handlePortraitLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0 });
-  };
-
   return (
     <section className="relative min-h-[100dvh] flex items-center justify-center pt-14 sm:pt-16 lg:pt-20 pb-4 sm:pb-6 lg:pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden bg-transparent text-white">
       {/* Subtle readability gradient keeping the 3D scene vivid on the right */}
@@ -136,35 +112,7 @@ export default function HeroSection() {
         </motion.div>
 
         {/* Right Image Column */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="w-full lg:col-span-5 flex justify-center items-center relative [perspective:1000px]"
-        >
-          <div
-            onMouseMove={handlePortraitMove}
-            onMouseLeave={handlePortraitLeave}
-            style={{
-              transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-              transition: "transform 180ms ease-out, border-color 200ms ease",
-              transformStyle: "preserve-3d",
-            }}
-            className="relative w-full max-w-[150px] xs:max-w-[180px] sm:max-w-[220px] md:max-w-[250px] lg:max-w-[320px] xl:max-w-[360px] aspect-[4/5] rounded-xl p-1 bg-[#0F0F0F]/90 backdrop-blur-sm border border-neutral-800 hover:border-neutral-600 shadow-2xl group overflow-hidden will-change-transform"
-          >
-            {/* Natural Original Color Image */}
-            <div className="relative w-full h-full rounded-lg overflow-hidden bg-black">
-              <Image
-                src="/shofi_formal.png"
-                alt="Kazi Shofi Ahmed Formal Photo"
-                fill
-                priority
-                sizes="(max-width: 640px) 180px, (max-width: 1024px) 250px, 360px"
-                className="object-cover object-top transition-all duration-300"
-              />
-            </div>
-          </div>
-        </motion.div>
+        <HeroPortrait />
 
       </div>
     </section>

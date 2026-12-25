@@ -46,3 +46,45 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #444444;
 }
+
+/* Hero Portrait Animations (reduced-motion safe) */
+@keyframes portrait-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.portrait-beam {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: portrait-beam-spin 7s linear infinite;
+  }
+}
+
+.group:hover .portrait-beam {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-duration: 3.5s;
+  }
+}
+
+.portrait-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: portrait-float 6s ease-in-out infinite;
+  }
+}
+
+.portrait-float:hover {
+  animation-play-state: paused;
+}
