@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -18,7 +21,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "About", href: "/about" },
-    { name: "Skills", href: "/experience" },
+    { name: "Skills", href: "/experience#skills" },
     { name: "Experience", href: "/experience" },
     { name: "Projects", href: "/projects" },
     { name: "GitHub Repos", href: "/projects#github" },
@@ -36,7 +39,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo */}
-        <a href="/" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3 group">
           <div className="w-9 h-9 rounded bg-white text-black flex items-center justify-center font-mono font-bold text-sm">
             KSA
           </div>
@@ -48,19 +51,26 @@ export default function Navbar() {
               Full-Stack Software Engineer
             </span>
           </div>
-        </a>
+        </Link>
 
         {/* Desktop Navigation Links (Compact for tablets / full for desktop) */}
         <nav className="hidden lg:flex items-center gap-1 bg-[#0F0F0F] px-3 py-1.5 rounded-full border border-neutral-800">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-[11px] xl:text-xs font-mono text-neutral-400 hover:text-white px-2.5 xl:px-3.5 py-1.5 rounded-full hover:bg-neutral-800 transition-all whitespace-nowrap"
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`text-[11px] xl:text-xs font-mono px-2.5 xl:px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap ${
+                  isActive
+                    ? "text-white bg-neutral-800"
+                    : "text-neutral-400 hover:text-white hover:bg-neutral-800"
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Action Button */}
@@ -94,14 +104,14 @@ export default function Navbar() {
           className="lg:hidden bg-[#050505]/98 border-b border-neutral-800 px-6 py-5 flex flex-col gap-3.5 mt-2 font-mono text-xs backdrop-blur-md"
         >
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
               className="text-neutral-300 hover:text-white py-1.5 transition-colors text-sm border-b border-neutral-900 last:border-0"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
           <a
             href="/Kazi_Shofi_Ahmed_CV_v3.pdf"

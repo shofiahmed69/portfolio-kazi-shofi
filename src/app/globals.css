@@ -6,6 +6,13 @@
     --foreground: #F3F4F6;
   }
 
+  html {
+    scroll-padding-top: 5.5rem;
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
   html, body {
     background-color: #050505 !important;
     color: #F3F4F6;

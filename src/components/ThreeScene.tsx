@@ -46,29 +46,10 @@ function createSoftCircleTexture(): THREE.CanvasTexture | null {
   return texture;
 }
 
-function getInitialReducedMotion(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 export default function ThreeScene({ variant = "ambient" }: ThreeSceneProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [isPaused, setIsPaused] = useState<boolean>(getInitialReducedMotion);
   const [webglFailed, setWebglFailed] = useState<boolean>(false);
-
-  const isPausedRef = useRef<boolean>(isPaused);
-  const requestSingleRenderRef = useRef<(() => void) | null>(null);
-  const resumeLoopRef = useRef<(() => void) | null>(null);
-
-  useEffect(() => {
-    isPausedRef.current = isPaused;
-    if (!isPaused) {
-      resumeLoopRef.current?.();
-    } else {
-      requestSingleRenderRef.current?.();
-    }
-  }, [isPaused]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -553,7 +534,7 @@ export default function ThreeScene({ variant = "ambient" }: ThreeSceneProps) {
     };
 
     const tick = (now: number) => {
-      if (isDisposed || isPausedRef.current || isDocumentHidden || isContentSkipped) {
+      if (isDisposed || isDocumentHidden || isContentSkipped) {
         rafId = null;
         return;
       }
@@ -565,16 +546,11 @@ export default function ThreeScene({ variant = "ambient" }: ThreeSceneProps) {
     };
 
     const startLoop = () => {
-      if (isDisposed || isPausedRef.current || isDocumentHidden || isContentSkipped) return;
+      if (isDisposed || isDocumentHidden || isContentSkipped) return;
       if (rafId !== null) return;
       lastNow = performance.now();
       rafId = requestAnimationFrame(tick);
     };
-
-    requestSingleRenderRef.current = () => {
-      if (!isDisposed) renderFrame(0, false);
-    };
-    resumeLoopRef.current = startLoop;
 
     // Event Listeners
     const handleResize = () => {
@@ -587,7 +563,7 @@ export default function ThreeScene({ variant = "ambient" }: ThreeSceneProps) {
       if (heroGroup) {
         updateHeroBasePosition(w);
       }
-      if (isPausedRef.current || isDocumentHidden || isContentSkipped) {
+      if (isDocumentHidden || isContentSkipped) {
         renderFrame(0, false);
       }
     };
@@ -602,17 +578,9 @@ export default function ThreeScene({ variant = "ambient" }: ThreeSceneProps) {
         1.5,
         Math.max(0, window.scrollY / Math.max(1, window.innerHeight * 1.1))
       );
-      if (isPausedRef.current) {
-        scrollCurrent = scrollTarget;
-        renderFrame(0, false);
-      }
     };
 
     const handleClick = (e: MouseEvent) => {
-      if (isPausedRef.current) return;
-      const target = e.target as HTMLElement | null;
-      if (target && target.closest("button[data-three-control='true']")) return;
-
       clickNdc.x = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
       clickNdc.y = -(e.clientY / Math.max(1, window.innerHeight)) * 2 + 1;
 
@@ -688,19 +656,13 @@ export default function ThreeScene({ variant = "ambient" }: ThreeSceneProps) {
       intersectionObserver.observe(container);
     }
 
-    // Initial crisp static frame
+    // Initial crisp static frame & start loop
     renderFrame(0, false);
-
-    // Start loop if not paused
-    if (!isPausedRef.current) {
-      startLoop();
-    }
+    startLoop();
 
     return () => {
       isDisposed = true;
       stopLoop();
-      requestSingleRenderRef.current = null;
-      resumeLoopRef.current = null;
 
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("pointermove", handlePointerMove);
@@ -736,36 +698,16 @@ export default function ThreeScene({ variant = "ambient" }: ThreeSceneProps) {
   }
 
   return (
-    <>
-      <div
-        ref={containerRef}
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-0 bg-[#050505]"
-        style={{
-          contentVisibility: "auto",
-          containIntrinsicSize: "auto none auto 100vh",
-        }}
-      >
-        <canvas ref={canvasRef} className="block w-full h-full" />
-      </div>
-
-      <button
-        type="button"
-        data-three-control="true"
-        onClick={() => setIsPaused((prev) => !prev)}
-        aria-label={
-          isPaused ? "Play 3D background animation" : "Pause 3D background animation"
-        }
-        className="fixed bottom-4 right-4 z-30 flex items-center gap-2 px-3 py-1.5 rounded border border-neutral-800 bg-[#0A0A0A]/80 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider text-neutral-400 hover:text-white hover:border-neutral-600 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
-      >
-        <span
-          aria-hidden="true"
-          className={`w-1.5 h-1.5 rounded-full transition-colors ${
-            isPaused ? "bg-neutral-600" : "bg-white"
-          }`}
-        />
-        <span>{isPaused ? "Play 3D" : "Pause 3D"}</span>
-      </button>
-    </>
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none z-0 bg-[#050505]"
+      style={{
+        contentVisibility: "auto",
+        containIntrinsicSize: "auto none auto 100vh",
+      }}
+    >
+      <canvas ref={canvasRef} className="block w-full h-full" />
+    </div>
   );
 }

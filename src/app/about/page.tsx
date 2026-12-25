@@ -35,11 +35,11 @@ export default function AboutPage() {
       <BackgroundCanvas />
       <Navbar />
       
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-2">
         <h1 className="text-4xl font-extrabold text-white text-center font-mono mb-4">
           About Kazi Shofi Ahmed
         </h1>
-        <p className="text-neutral-400 text-center max-w-2xl mx-auto text-sm sm:text-base mb-8">
+        <p className="text-neutral-400 text-center max-w-2xl mx-auto text-sm sm:text-base mb-2">
           Full-Stack Software Engineer (ScholarPass, Feb–Nov 2026) and Software Engineering student at NSTU specializing in scalable systems, NestJS, Next.js, and cloud databases.
         </p>
       </div>
